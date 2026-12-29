@@ -1,0 +1,19 @@
+[project]
+name = "cometbft-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 real-code formal verification of cometbft/cometbft v0.38.27 consuming ConstellationCore v4.0.0 Pillar 47 UniversalSixPillarBridge"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

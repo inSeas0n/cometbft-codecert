@@ -1,0 +1,18 @@
+{
+  "bug_id": "M3",
+  "category": "mutant",
+  "advisory_id": "MUTANT-EVIDENCE-SELF-DUP",
+  "ghsa_id": "MUTANT-M3",
+  "title": "DuplicateVoteEvidence Same-BlockID Self-Duplicate Slashing Bypass",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": null,
+  "target_files": [
+    "evidence/verify.go"
+  ],
+  "patch": "patches/M3_evidence_duplicate_vote_same_block.diff",
+  "patch_sha256": "bc6d3448c8b37f5755714eb5ba3bbf4143bc1639cb1a19f4bb213db32d62118a",
+  "witness_token": "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M3.m3_mutated_violates_spec"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_checkout_present": true,
+  "audit_mode": "defensive_offline_static_and_witness",
+  "crash_or_dos_payloads_authored": 0,
+  "checks_total": 8,
+  "checks_passed": 8,
+  "unpatched_defects_found": 0,
+  "unpatched_live_defects": 0,
+  "unpatched_findings": [],
+  "auto_embargo_latched": false,
+  "ghsa_patched_verified": true,
+  "upstream_security_contact": "security@interchain.io",
+  "upstream_advisories_url": "https://github.com/cometbft/cometbft/security/advisories",
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "per_file": {
+    "types/time/time.go": "516821a60e26da345a7bde9ea46f76d7a816e73af33ab43a83b059b1fe120c65",
+    "types/validation.go": "195fdda35aebc7ba584a7312e321373859866369d56bd67c676ceff78c70d67d",
+    "libs/bits/bit_array.go": "a0ae167455e93aa046884a2ba298e767da95f20bfcbb9fb738579a4d7af8e31b",
+    "types/part_set.go": "10101396b373475d18f81235a829c6d55341d2146ac2a667e851f650f5f44379",
+    "types/params.go": "91eb26952c7daf48d88c14de3b5e1d2a9008f67be1808512a4a121794902e0ee",
+    "light/verifier.go": "24c785164d16144ebaf26a29cbddf34a74aae42059690e96868916879923eca3",
+    "crypto/merkle/hash.go": "a2ac0743130b4e50088703705389aa0d7c5155c3da5d9d235a5217b182eac246",
+    "evidence/verify.go": "df8595a75edb9f1e56cda5a543170fdb88ccd3eda4396f1e0747e8acf86d4fa6"
+  },
+  "checks": [
+    {
+      "check_id": "H1_weighted_median_strict",
+      "file": "types/time/time.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H2_tachyon_addr_binding",
+      "file": "types/validation.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H3_bitarray_bounds",
+      "file": "libs/bits/bit_array.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H4_partset_index_match",
+      "file": "types/part_set.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H5_vote_ext_enable_height",
+      "file": "types/params.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "M1_light_header_expiry",
+      "file": "light/verifier.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "M2_merkle_domain_sep",
+      "file": "crypto/merkle/hash.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "M3_evidence_dup_vote",
+      "file": "evidence/verify.go",
+      "ok": true,
+      "missing_guards": []
+    }
+  ],
+  "ok": true
+}

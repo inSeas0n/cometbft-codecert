@@ -1,0 +1,18 @@
+{
+  "bug_id": "M1",
+  "category": "mutant",
+  "advisory_id": "MUTANT-LIGHT-HEADER-EXPIRY",
+  "ghsa_id": "MUTANT-M1",
+  "title": "Light Client Trusting Period HeaderExpired Bypass",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": null,
+  "target_files": [
+    "light/verifier.go"
+  ],
+  "patch": "patches/M1_light_header_expiry_bypass.diff",
+  "patch_sha256": "afff5578318cb7d9623f9b3800abaeecb1ee4909094e371c913c1e90123a7c11",
+  "witness_token": "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+}

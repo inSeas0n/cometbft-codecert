@@ -1,0 +1,51 @@
+{
+  "schema": "cometbft_codecert.citation_audit_summary.v1",
+  "manuscript": "docs/REPORT.md",
+  "ok": true,
+  "status": "OK",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "total_references": 4,
+  "verified_correct": 4,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "skipped": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "needs_web_search": 0,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3137092842",
+      "doi": "10.1145/357172.357176",
+      "title": "The Byzantine Generals Problem"
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2883173799",
+      "doi": "10.48550/arxiv.1807.04938",
+      "arxiv_id": "1807.04938",
+      "title": "The latest gossip on BFT consensus"
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W4233819588",
+      "doi": "10.17487/rfc6962",
+      "title": "Certificate Transparency"
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3178506813",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "title": "The Lean 4 Theorem Prover and Programming Language"
+    }
+  ]
+}

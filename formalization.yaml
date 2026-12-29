@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "CometBftCodeCert"
+  title: "CometBftCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of CometBFT v0.38.27"
+  version: "1.0.0"
+  repository: "https://github.com/inSeas0n/cometbft-codecert"
+  license: "MIT"
+  authors:
+    - name: "Jordan D. Endres"
+      orcid: "0009-0007-1081-324X"
+      website: "https://jordanendres.com"
+  description: >-
+    Machine-checked Pure-Init Lean 4.37.0 formal verification of 5 historical CometBFT
+    security advisories (H1-H5: GHSA-xhmq-g59g-c4cv, CSA-2026-001 Tachyon, ASA-2025-003,
+    ASA-2025-002, ASA-2024-001) and 3 light-client/Merkle/evidence security mutants (M1-M3)
+    plus weighted BFT quorum safety in cometbft/cometbft v0.38.27 (commit
+    5c01e19cd89342a8f9687000be177786f1014b2a), paired with 168/168 live Pure-Go (CGO_ENABLED=0)
+    parity vectors, 8/8 isolated TempDir CVE-reintroduction catches, vendored
+    ConstellationCore v4.0.0 (Pillar 47 UniversalSixPillarBridge), and Palomar 7-kernel replay.
+classification:
+  domain: "software-verification"
+  subdomains:
+    - "byzantine-fault-tolerant-consensus"
+    - "light-client-and-merkle-cryptography"
+    - "go-systems-security"
+  proof_assistant: "Lean 4"
+  lean_version: "4.37.0"
+  mathlib_used: false
+  pure_init: true
+sources:
+  - title: "CometBFT v0.38.27 (Byzantine fault-tolerant state-machine replication engine)"
+    url: "https://github.com/cometbft/cometbft/tree/v0.38.27"
+    type: "software"
+  - title: "The latest gossip on BFT consensus (arXiv:1807.04938)"
+    url: "https://arxiv.org/abs/1807.04938"
+    type: "paper"
+  - title: "Certificate Transparency (IETF RFC 6962)"
+    url: "https://doi.org/10.17487/RFC6962"
+    type: "standard"
+related_formalizations:
+  - name: "ConstellationCore v4.0.0 (Pillar 47 UniversalSixPillarBridge)"
+    url: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+  - name: "Palomar Multi-Kernel Formalization Convention (arXiv:2611.21749)"
+    url: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+automation:
+  lake_dir: "lean"
+  challenge_file: "lean/Challenge.lean"
+  comparator_file: "comparator.json"
+  build_command: "cd lean && lake build"
+  lean_pos_files: 42
+  lean_neg_files: 8
+  golden_vectors: 168
+status:
+  sorry_count: 0
+  axioms_allowed:
+    - "propext"
+  main_results:
+    - declaration: "CometBftCodeCert.Proofs.h1_weightedMedianLoop_strict_majority_safe"
+      file: "lean/CometBftCodeCert/Proofs/BftQuorumProofs.lean"
+      description: "H1 (GHSA-xhmq-g59g-c4cv): Strict majority crossing in WeightedMedian prevents sub-1/3 Byzantine chain halts."
+    - declaration: "CometBftCodeCert.Proofs.h2_verifyCommitFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/BftQuorumProofs.lean"
+      description: "H2 (CSA-2026-001 Tachyon): Index-lookup commit verification binds CommitSig.ValidatorAddress to Validator.Address."
+    - declaration: "CometBftCodeCert.Proofs.h3_bitArraySetIndexSafeFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/PartSetProofs.lean"
+      description: "H3 (ASA-2025-003): BitArray ValidateBasic and setIndex bounds eliminate Elems-vs-Bits OOB slice panics."
+    - declaration: "CometBftCodeCert.Proofs.h4_partSetAddAdmitFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/PartSetProofs.lean"
+      description: "H4 (ASA-2025-002): Part.ValidateBasic enforces Part.Index = Proof.Index and 64 KiB inner-part size invariants."
+    - declaration: "CometBftCodeCert.Proofs.h5_voteExtValidateUpdateFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/BftQuorumProofs.lean"
+      description: "H5 (ASA-2024-001): ConsensusParams.ValidateUpdate enforces all 10 ABCI2 VoteExtensionsEnableHeight safety rules."
+    - declaration: "CometBftCodeCert.Proofs.q1_bft_quorum_intersection_honest_via_canon"
+      file: "lean/CometBftCodeCert/Proofs/BftQuorumProofs.lean"
+      description: "Q1 (Pillar 47 Canon Bridge): Any two >2/3 BFT quorums intersect in an honest validator under <1/3 Byzantine power."
+    - declaration: "CometBftCodeCert.Proofs.l1_lightVerifyNonAdjacentFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/LightClientProofs.lean"
+      description: "M1/L1: Light client VerifyNonAdjacent + ValidateTrustLevel enforces trusting-period non-expiry, [1/3,1] trust level, and >1/3 + >2/3 quorums."
+    - declaration: "CometBftCodeCert.Proofs.m2_merkle_domain_separation_disjoint"
+      file: "lean/CometBftCodeCert/Proofs/MerkleProofs.lean"
+      description: "M2/K1 (Pillar 47 Canon Bridge): RFC 6962 0x00 leaf vs 0x01 inner-node preimage disjointness blocks second-preimage forgery."
+    - declaration: "CometBftCodeCert.Proofs.m3_verifyDuplicateVoteFixed_sound"
+      file: "lean/CometBftCodeCert/Proofs/EvidenceProofs.lean"
+      description: "M3/E1: VerifyDuplicateVote enforces distinct BlockIDs and matching H/R/T/validator before slashing."
+    - declaration: "CometBftCodeCert.Proofs.master_bft_quorum_and_time_safe"
+      file: "lean/CometBftCodeCert/Proofs/CompositionProofs.lean"
+      description: "Master composition uniting BFT quorum intersection, WeightedMedian strict majority, Tachyon address binding, and ABCI2 governance."

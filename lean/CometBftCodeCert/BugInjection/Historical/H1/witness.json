@@ -1,0 +1,18 @@
+{
+  "bug_id": "H1",
+  "category": "historical_cve",
+  "advisory_id": "GHSA-xhmq-g59g-c4cv",
+  "ghsa_id": "GHSA-xhmq-g59g-c4cv",
+  "title": "Weighted Median Non-Strict Equality Bug in BFT Time Allows Sub-1/3 Chain Halt",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": "acdddac31f1d",
+  "target_files": [
+    "types/time/time.go"
+  ],
+  "patch": "patches/H1_ghsa_xhmq_weighted_median_strict_majority.diff",
+  "patch_sha256": "5f6323449c1b556bc80e02f5980ece8fc1864f547bf545f335059c2203972f4e",
+  "witness_token": "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec"
+}

@@ -1,0 +1,25 @@
+# CometBftCodeCert (`v1.0.0`)
+
+> Pure-Init Lean 4.37.0 real-code formal verification of `cometbft/cometbft v0.38.27` (`5c01e19cd89342a8f9687000be177786f1014b2a`, Interchain BFT consensus engine) consuming `ConstellationCore v4.0.0` Pillar 47 `UniversalSixPillarBridge`.
+
+## Verified Metrics
+
+- **Lean 4.37.0:** `78` public project theorems (`44 [] + 34 [propext]`, `97` owned, `2,411` repo-wide w/ vendored `ConstellationCore v4.0.0`), `0` Mathlib, `0 Classical.choice`, `0 Quot.sound`, `0 sorryAx`, `0 native_decide`, `0 partial`.
+- **Palomar 7/7:** `5/5` kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled), Kernel #7 `QED_LEAF passed` (`0` `ESC-01..14`, `C3/A`), `45` pinned headlines, `8/8` negative controls (`rc = 1`).
+- **Pure-Go Parity (`CGO_ENABLED=0`):** `168/168` exact Lean-vs-Go parity (`12` suites x `14` vectors: `7` accept + `7` reject across `H1–H5`, `Q1`, `M1`, `L1`, `M2`, `K1`, `M3`, `E1`), Pearson `r = 1.0`, `0` inline stubs.
+- **Isolated CVE-Reintro:** `8/8 PASS_BUG_CAUGHT` (`0` silent/compile mirages, `live_repo_unchanged: true`, `0` Go `"unsafe"`/`"C"`/`//go:linkname`).
+- **Dual-TCB:** Owned Tier-1 `SecuritySpec.lean` = `40 / 5,743 LOC` (`0.6965% <= 5.0%`, excluding `30,100` stripped / `36,896` raw LOC vendored canon); full repo `35,843 LOC`; `rc` bridge `34,606 + 32 + 1,205 = 35,843` (`0` residual).
+- **Offline Audit:** `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`8/8` guards, `0` live defects, `8` HF rows).
+
+## Key Surfaces
+
+- [README.md](README.md): Overview, 8-bug matrix, quickstart
+- [docs/REPORT.md](docs/REPORT.md): Verification report & references
+- [docs/TRUSTED_BASE.md](docs/TRUSTED_BASE.md): Dual-TCB, `rc` bridge, assumptions
+- [SECURITY.md](SECURITY.md): Defensive audit & `security@interchain.io` disclosure
+- [formalization.yaml](formalization.yaml) & [comparator.json](comparator.json): Palomar `v0.4`
+- [harness/golden_vectors_parity_test.go](harness/golden_vectors_parity_test.go): Live Go driver
+
+## Attribution & Non-Affiliation
+
+Independent research by Jordan D. Endres (`ORCID 0009-0007-1081-324X`, `https://jordanendres.com`, MIT); not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Springer Nature, Interchain Foundation, or CometBFT.

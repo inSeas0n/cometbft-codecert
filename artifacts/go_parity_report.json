@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "total_vectors": 168,
+  "agreed_vectors": 168,
+  "agreement_rate": 1.0,
+  "integer_gate_20agr_ge_17tot": true,
+  "pearson_r": 1.0,
+  "epistemic_null_n_ge_5": true,
+  "per_suite": {
+    "H1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H2": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H3": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H4": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H5": {
+      "total": 14,
+      "agreed": 14
+    },
+    "Q1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "M1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "L1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "M2": {
+      "total": 14,
+      "agreed": 14
+    },
+    "K1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "M3": {
+      "total": 14,
+      "agreed": 14
+    },
+    "E1": {
+      "total": 14,
+      "agreed": 14
+    }
+  }
+}

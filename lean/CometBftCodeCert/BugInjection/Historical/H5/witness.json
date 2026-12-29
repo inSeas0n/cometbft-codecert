@@ -1,0 +1,18 @@
+{
+  "bug_id": "H5",
+  "category": "historical_cve",
+  "advisory_id": "ASA-2024-001",
+  "ghsa_id": "GHSA-qr8r-m495-7hc4",
+  "title": "ASA-2024-001: VoteExtensionsEnableHeight Governance Parameter Validation Bypass",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": "5fbc97378b94",
+  "target_files": [
+    "types/params.go"
+  ],
+  "patch": "patches/H5_ghsa_qr8r_vote_ext_enable_height.diff",
+  "patch_sha256": "c997b64205faa03a6a9f76b801c52b4bce8e6889d3964052ab71deebf38b4aea",
+  "witness_token": "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+}

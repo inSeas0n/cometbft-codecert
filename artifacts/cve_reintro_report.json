@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "target_root": "third_party/cometbft",
+  "cgo_enabled": 0,
+  "goproxy": "off",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "silent_pass_mirages": 0,
+  "compile_error_mirages": 0,
+  "live_repo_unchanged": true,
+  "upstream_files_snapshotted": 1409,
+  "u_curve_divergence_detected": false,
+  "parity": {
+    "ok": true,
+    "total_vectors": 168,
+    "agreed_vectors": 168,
+    "agreement_rate": 1.0,
+    "integer_gate_20agr_ge_17tot": true,
+    "pearson_r": 1.0,
+    "epistemic_null_n_ge_5": true,
+    "per_suite": {
+      "H1": {
+        "total": 14,
+        "agreed": 14
+      },
+      "H2": {
+        "total": 14,
+        "agreed": 14
+      },
+      "H3": {
+        "total": 14,
+        "agreed": 14
+      },
+      "H4": {
+        "total": 14,
+        "agreed": 14
+      },
+      "H5": {
+        "total": 14,
+        "agreed": 14
+      },
+      "Q1": {
+        "total": 14,
+        "agreed": 14
+      },
+      "M1": {
+        "total": 14,
+        "agreed": 14
+      },
+      "L1": {
+        "total": 14,
+        "agreed": 14
+      },
+      "M2": {
+        "total": 14,
+        "agreed": 14
+      },
+      "K1": {
+        "total": 14,
+        "agreed": 14
+      },
+      "M3": {
+        "total": 14,
+        "agreed": 14
+      },
+      "E1": {
+        "total": 14,
+        "agreed": 14
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "H1",
+      "advisory_id": "GHSA-xhmq-g59g-c4cv",
+      "patch": "patches/H1_ghsa_xhmq_weighted_median_strict_majority.diff",
+      "patch_sha256": "5f6323449c1b556bc80e02f5980ece8fc1864f547bf545f335059c2203972f4e",
+      "expected_witness_token": "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessH1_WeightedMedianByzTie\n    witness_test.go:39: WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE: sub-1/3 Byzantine weight 10 selected stale time 2023-11-14 22:13:30 +0000 UTC instead of honest 2023-11-14 22:30:00 +0000 UTC\n--- FAIL: TestWitnessH1_WeightedMedianByzTie (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t2.276s\nFAIL\n"
+    },
+    {
+      "case_id": "H2",
+      "advisory_id": "CSA-2026-001",
+      "patch": "patches/H2_ghsa_c32p_tachyon_commit_addr_binding.diff",
+      "patch_sha256": "a127434887d17a559e375a21329393ac183b5d6d52681c611f2038c0bc5f2def",
+      "expected_witness_token": "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessH2_TachyonCommitAddrSpoof\n    witness_test.go:93: WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF (2/2 clauses violated): batch_path_admitted_spoofed_validator_address; single_path_admitted_spoofed_validator_address\n--- FAIL: TestWitnessH2_TachyonCommitAddrSpoof (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.515s\nFAIL\n"
+    },
+    {
+      "case_id": "H3",
+      "advisory_id": "ASA-2025-003",
+      "patch": "patches/H3_ghsa_hrhf_bitarray_elems_mismatch.diff",
+      "patch_sha256": "71e7ee69105996110af1ee29fde22743a0a9a8cad8a1845ce306e8f8ad761c67",
+      "expected_witness_token": "WITNESS_H3_BITARRAY_ELEMS_MISMATCH",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessH3_BitArrayElemsMismatch\n    witness_test.go:139: WITNESS_H3_BITARRAY_ELEMS_MISMATCH (2/2 clauses violated): validate_basic_admitted_short_elems; set_index_oob_slice_panic\n--- FAIL: TestWitnessH3_BitArrayElemsMismatch (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.668s\nFAIL\n"
+    },
+    {
+      "case_id": "H4",
+      "advisory_id": "ASA-2025-002",
+      "patch": "patches/H4_ghsa_r3r4_partset_index_mismatch.diff",
+      "patch_sha256": "647be5f87bc2b23a03f7fd5412e264c1bbf92b5386530dd5a5e4582a8cf2d867",
+      "expected_witness_token": "WITNESS_H4_PARTSET_INDEX_MISMATCH",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessH4_PartSetIndexMismatch\n    witness_test.go:173: WITNESS_H4_PARTSET_INDEX_MISMATCH: Part.ValidateBasic accepted Part.Index=1 with Proof.Index=0 (AddPart added=true err=<nil>)\n--- FAIL: TestWitnessH4_PartSetIndexMismatch (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t1.313s\nFAIL\n"
+    },
+    {
+      "case_id": "H5",
+      "advisory_id": "ASA-2024-001",
+      "patch": "patches/H5_ghsa_qr8r_vote_ext_enable_height.diff",
+      "patch_sha256": "c997b64205faa03a6a9f76b801c52b4bce8e6889d3964052ab71deebf38b4aea",
+      "expected_witness_token": "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessH5_VoteExtEnableHeight\n    witness_test.go:211: WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS (2/2 clauses violated): rule9_modified_already_enabled_height; rule2_admitted_negative_enable_height\n--- FAIL: TestWitnessH5_VoteExtEnableHeight (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t1.307s\nFAIL\n"
+    },
+    {
+      "case_id": "M1",
+      "advisory_id": "MUTANT-LIGHT-HEADER-EXPIRY",
+      "patch": "patches/M1_light_header_expiry_bypass.diff",
+      "patch_sha256": "afff5578318cb7d9623f9b3800abaeecb1ee4909094e371c913c1e90123a7c11",
+      "expected_witness_token": "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessM1_LightHeaderExpiry\n    witness_test.go:240: WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED: VerifyNonAdjacent accepted expired trusted header (now=2000 >= exp=1600)\n--- FAIL: TestWitnessM1_LightHeaderExpiry (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.428s\nFAIL\n"
+    },
+    {
+      "case_id": "M2",
+      "advisory_id": "MUTANT-MERKLE-DOMAIN-SEP",
+      "patch": "patches/M2_merkle_domain_separation_collapse.diff",
+      "patch_sha256": "4d2b9647a87fb56f1f7262420deac70cc7b22f16bef5a99b20ad93c491bf0eca",
+      "expected_witness_token": "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessM2_MerkleDomainSepSecondPreimage\n    witness_test.go:267: WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED: 1-leaf proof for L||R verified against 2-leaf Merkle root!\n--- FAIL: TestWitnessM2_MerkleDomainSepSecondPreimage (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.136s\nFAIL\n"
+    },
+    {
+      "case_id": "M3",
+      "advisory_id": "MUTANT-EVIDENCE-SELF-DUP",
+      "patch": "patches/M3_evidence_duplicate_vote_same_block.diff",
+      "patch_sha256": "bc6d3448c8b37f5755714eb5ba3bbf4143bc1639cb1a19f4bb213db32d62118a",
+      "expected_witness_token": "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitnessM3_EvidenceSameBlockSlash\n    witness_test.go:301: WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH: VerifyDuplicateVote accepted identical BlockID votes as slashable equivocation\n--- FAIL: TestWitnessM3_EvidenceSameBlockSlash (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.119s\nFAIL\n"
+    }
+  ],
+  "ok": true
+}

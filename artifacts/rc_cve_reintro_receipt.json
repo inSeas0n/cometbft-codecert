@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "cometbft-codecert",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE",
+        "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE', 'WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE']",
+      "stdout_tail": "=== RUN   TestWitnessH1_WeightedMedianByzTie\n    witness_test.go:39: WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE: sub-1/3 Byzantine weight 10 selected stale time 2023-11-14 22:13:30 +0000 UTC instead of honest 2023-11-14 22:30:00 +0000 UTC\n--- FAIL: TestWitnessH1_WeightedMedianByzTie (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.346s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF",
+        "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF', 'WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF']",
+      "stdout_tail": "=== RUN   TestWitnessH2_TachyonCommitAddrSpoof\n    witness_test.go:93: WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF (2/2 clauses violated): batch_path_admitted_spoofed_validator_address; single_path_admitted_spoofed_validator_address\n--- FAIL: TestWitnessH2_TachyonCommitAddrSpoof (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.536s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H3_BITARRAY_ELEMS_MISMATCH",
+        "WITNESS_H3_BITARRAY_ELEMS_MISMATCH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_BITARRAY_ELEMS_MISMATCH', 'WITNESS_H3_BITARRAY_ELEMS_MISMATCH']",
+      "stdout_tail": "=== RUN   TestWitnessH3_BitArrayElemsMismatch\n    witness_test.go:139: WITNESS_H3_BITARRAY_ELEMS_MISMATCH (2/2 clauses violated): validate_basic_admitted_short_elems; set_index_oob_slice_panic\n--- FAIL: TestWitnessH3_BitArrayElemsMismatch (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.417s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H4_PARTSET_INDEX_MISMATCH",
+        "WITNESS_H4_PARTSET_INDEX_MISMATCH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_PARTSET_INDEX_MISMATCH', 'WITNESS_H4_PARTSET_INDEX_MISMATCH']",
+      "stdout_tail": "=== RUN   TestWitnessH4_PartSetIndexMismatch\n    witness_test.go:173: WITNESS_H4_PARTSET_INDEX_MISMATCH: Part.ValidateBasic accepted Part.Index=1 with Proof.Index=0 (AddPart added=true err=<nil>)\n--- FAIL: TestWitnessH4_PartSetIndexMismatch (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.712s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS",
+        "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS', 'WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS']",
+      "stdout_tail": "=== RUN   TestWitnessH5_VoteExtEnableHeight\n    witness_test.go:211: WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS (2/2 clauses violated): rule9_modified_already_enabled_height; rule2_admitted_negative_enable_height\n--- FAIL: TestWitnessH5_VoteExtEnableHeight (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.460s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED",
+        "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED', 'WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED']",
+      "stdout_tail": "=== RUN   TestWitnessM1_LightHeaderExpiry\n    witness_test.go:240: WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED: VerifyNonAdjacent accepted expired trusted header (now=2000 >= exp=1600)\n--- FAIL: TestWitnessM1_LightHeaderExpiry (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t1.701s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED",
+        "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED', 'WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED']",
+      "stdout_tail": "=== RUN   TestWitnessM2_MerkleDomainSepSecondPreimage\n    witness_test.go:267: WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED: 1-leaf proof for L||R verified against 2-leaf Merkle root!\n--- FAIL: TestWitnessM2_MerkleDomainSepSecondPreimage (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t1.499s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M3",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH",
+        "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH', 'WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH']",
+      "stdout_tail": "=== RUN   TestWitnessM3_EvidenceSameBlockSlash\n    witness_test.go:301: WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH: VerifyDuplicateVote accepted identical BlockID votes as slashable equivocation\n--- FAIL: TestWitnessM3_EvidenceSameBlockSlash (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/cometbft-codecert/harness\t0.249s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-29T15:58:51Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

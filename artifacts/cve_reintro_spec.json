@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0.0",
+  "target_repo": "https://github.com/cometbft/cometbft",
+  "target_version": "v0.38.27",
+  "target_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "networks",
+    "spec",
+    ".changelog"
+  ],
+  "timeout_sec": 600,
+  "cases": [
+    {
+      "case_id": "H1",
+      "advisory_id": "GHSA-xhmq-g59g-c4cv",
+      "ghsa_id": "GHSA-xhmq-g59g-c4cv",
+      "category": "historical_cve",
+      "patch": "patches/H1_ghsa_xhmq_weighted_median_strict_majority.diff",
+      "patch_sha256": "5f6323449c1b556bc80e02f5980ece8fc1864f547bf545f335059c2203972f4e",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "types/time/time.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessH1_WeightedMedianByzTie$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH1_WeightedMedianByzTie$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE",
+      "expected_tokens": [
+        "WITNESS_H1_WEIGHTED_MEDIAN_BYZ_TIE"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Historical/H1/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec"
+    },
+    {
+      "case_id": "H2",
+      "advisory_id": "CSA-2026-001",
+      "ghsa_id": "GHSA-c32p-wcqj-j677",
+      "category": "historical_cve",
+      "patch": "patches/H2_ghsa_c32p_tachyon_commit_addr_binding.diff",
+      "patch_sha256": "a127434887d17a559e375a21329393ac183b5d6d52681c611f2038c0bc5f2def",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "types/validation.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessH2_TachyonCommitAddrSpoof$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH2_TachyonCommitAddrSpoof$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF",
+      "expected_tokens": [
+        "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Historical/H2/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec"
+    },
+    {
+      "case_id": "H3",
+      "advisory_id": "ASA-2025-003",
+      "ghsa_id": "GHSA-hrhf-2vcr-ghch",
+      "category": "historical_cve",
+      "patch": "patches/H3_ghsa_hrhf_bitarray_elems_mismatch.diff",
+      "patch_sha256": "71e7ee69105996110af1ee29fde22743a0a9a8cad8a1845ce306e8f8ad761c67",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "libs/bits/bit_array.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessH3_BitArrayElemsMismatch$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH3_BitArrayElemsMismatch$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H3_BITARRAY_ELEMS_MISMATCH",
+      "expected_tokens": [
+        "WITNESS_H3_BITARRAY_ELEMS_MISMATCH"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Historical/H3/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+    },
+    {
+      "case_id": "H4",
+      "advisory_id": "ASA-2025-002",
+      "ghsa_id": "GHSA-r3r4-g7hq-pq4f",
+      "category": "historical_cve",
+      "patch": "patches/H4_ghsa_r3r4_partset_index_mismatch.diff",
+      "patch_sha256": "647be5f87bc2b23a03f7fd5412e264c1bbf92b5386530dd5a5e4582a8cf2d867",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "types/part_set.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessH4_PartSetIndexMismatch$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH4_PartSetIndexMismatch$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H4_PARTSET_INDEX_MISMATCH",
+      "expected_tokens": [
+        "WITNESS_H4_PARTSET_INDEX_MISMATCH"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Historical/H4/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec"
+    },
+    {
+      "case_id": "H5",
+      "advisory_id": "ASA-2024-001",
+      "ghsa_id": "GHSA-qr8r-m495-7hc4",
+      "category": "historical_cve",
+      "patch": "patches/H5_ghsa_qr8r_vote_ext_enable_height.diff",
+      "patch_sha256": "c997b64205faa03a6a9f76b801c52b4bce8e6889d3964052ab71deebf38b4aea",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "types/params.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessH5_VoteExtEnableHeight$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH5_VoteExtEnableHeight$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H5_VOTE_EXT_HEIGHT_BYPASS"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Historical/H5/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+    },
+    {
+      "case_id": "M1",
+      "advisory_id": "MUTANT-LIGHT-HEADER-EXPIRY",
+      "ghsa_id": "MUTANT-M1",
+      "category": "mutant",
+      "patch": "patches/M1_light_header_expiry_bypass.diff",
+      "patch_sha256": "afff5578318cb7d9623f9b3800abaeecb1ee4909094e371c913c1e90123a7c11",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "light/verifier.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessM1_LightHeaderExpiry$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessM1_LightHeaderExpiry$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED",
+      "expected_tokens": [
+        "WITNESS_M1_LIGHT_EXPIRED_HEADER_ADMITTED"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+    },
+    {
+      "case_id": "M2",
+      "advisory_id": "MUTANT-MERKLE-DOMAIN-SEP",
+      "ghsa_id": "MUTANT-M2",
+      "category": "mutant",
+      "patch": "patches/M2_merkle_domain_separation_collapse.diff",
+      "patch_sha256": "4d2b9647a87fb56f1f7262420deac70cc7b22f16bef5a99b20ad93c491bf0eca",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "crypto/merkle/hash.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessM2_MerkleDomainSepSecondPreimage$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessM2_MerkleDomainSepSecondPreimage$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED",
+      "expected_tokens": [
+        "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Mutants/M2/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M2.m2_mutated_violates_spec"
+    },
+    {
+      "case_id": "M3",
+      "advisory_id": "MUTANT-EVIDENCE-SELF-DUP",
+      "ghsa_id": "MUTANT-M3",
+      "category": "mutant",
+      "patch": "patches/M3_evidence_duplicate_vote_same_block.diff",
+      "patch_sha256": "bc6d3448c8b37f5755714eb5ba3bbf4143bc1639cb1a19f4bb213db32d62118a",
+      "patch_cwd": "third_party/cometbft",
+      "target_files": [
+        "evidence/verify.go"
+      ],
+      "witness_mode": "harness",
+      "test_regex": "^TestWitnessM3_EvidenceSameBlockSlash$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessM3_EvidenceSameBlockSlash$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH",
+      "expected_tokens": [
+        "WITNESS_M3_EVIDENCE_SAME_BLOCK_SLASH"
+      ],
+      "lean_file": "lean/CometBftCodeCert/BugInjection/Mutants/M3/Disproof.lean",
+      "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M3.m3_mutated_violates_spec"
+    }
+  ]
+}

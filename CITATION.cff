@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use CometBftCodeCert in academic or security-engineering work, please cite it as below."
+type: software
+title: "CometBftCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of CometBFT v0.38.27"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/inSeas0n/cometbft-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification of cometbft/cometbft v0.38.27 across 5
+  historical security advisories (H1-H5: GHSA-xhmq-g59g-c4cv, CSA-2026-001 Tachyon,
+  ASA-2025-003, ASA-2025-002, ASA-2024-001), 3 targeted light-client/Merkle/evidence mutants
+  (M1-M3), and weighted BFT quorum laws, backed by 78 public project theorems (44 [] + 34
+  [propext], 0 Classical.choice), Palomar 7/7 multi-kernel replay (45 pins), 168/168 live
+  Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated TempDir
+  CVE-reintroduction catches, vendored ConstellationCore v4.0.0 (Pillar 47
+  UniversalSixPillarBridge), and 0.6965% project-owned Tier-1 Dual-TCB (40 / 5,743 LOC).
+keywords:
+  - formal-verification
+  - lean4
+  - cometbft
+  - tendermint
+  - bft-consensus
+  - go
+  - palomar

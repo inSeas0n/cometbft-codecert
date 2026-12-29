@@ -1,0 +1,18 @@
+{
+  "bug_id": "H3",
+  "category": "historical_cve",
+  "advisory_id": "ASA-2025-003",
+  "ghsa_id": "GHSA-hrhf-2vcr-ghch",
+  "title": "ASA-2025-003: Invalid BitArray Elems-vs-Bits Length Mismatch and OOB Panic",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": "be5677c3e58f",
+  "target_files": [
+    "libs/bits/bit_array.go"
+  ],
+  "patch": "patches/H3_ghsa_hrhf_bitarray_elems_mismatch.diff",
+  "patch_sha256": "71e7ee69105996110af1ee29fde22743a0a9a8cad8a1845ce306e8f8ad761c67",
+  "witness_token": "WITNESS_H3_BITARRAY_ELEMS_MISMATCH",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+}

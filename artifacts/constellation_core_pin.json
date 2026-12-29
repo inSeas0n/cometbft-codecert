@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "source_version": "v4.0.0",
+  "version": "4.0.0",
+  "source_commit": "c6d05db0e55ffa6e0d5c968998604f8853baa137",
+  "source_file": "dist/ConstellationCoreSingle.lean",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "sha256": "5fc450f2ff026aad7317fd4086b1601c3d3eca12dd79d5ec28502b3cf2de8bf6",
+  "byte_size": 1593724,
+  "pillars_total": 47,
+  "pillars_consumed": [
+    "ConstellationCore.UniversalSixPillarBridge",
+    "ConstellationCore.CryptoPrim"
+  ],
+  "excluded_from_tier1_tcb": true,
+  "modifications": "none (verbatim copy)"
+}

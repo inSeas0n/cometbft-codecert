@@ -1,0 +1,11 @@
+--- a/crypto/merkle/hash.go
++++ b/crypto/merkle/hash.go
+@@ -9,7 +9,7 @@
+ // TODO: make these have a large predefined capacity
+ var (
+ 	leafPrefix  = []byte{0}
+-	innerPrefix = []byte{1}
++	innerPrefix = []byte{0}
+ )
+ 
+ // returns tmhash(<empty>)

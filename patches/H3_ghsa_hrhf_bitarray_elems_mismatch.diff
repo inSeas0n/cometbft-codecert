@@ -1,0 +1,22 @@
+--- a/libs/bits/bit_array.go
++++ b/libs/bits/bit_array.go
+@@ -90,7 +90,7 @@
+ }
+ 
+ func (bA *BitArray) setIndex(i int, v bool) bool {
+-	if i >= bA.Bits || i/64 >= len(bA.Elems) {
++	if i >= bA.Bits {
+ 		return false
+ 	}
+ 	if v {
+@@ -509,10 +509,6 @@
+ 		return nil
+ 	}
+ 
+-	expectedElems := numElements(bA.Size())
+-	if expectedElems != len(bA.Elems) {
+-		return fmt.Errorf("mismatch between specified number of bits %d, and number of elements %d, expected %d elements", bA.Size(), len(bA.Elems), expectedElems)
+-	}
+ 	return nil
+ }
+ 

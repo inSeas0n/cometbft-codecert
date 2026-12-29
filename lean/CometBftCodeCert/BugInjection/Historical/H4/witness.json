@@ -1,0 +1,18 @@
+{
+  "bug_id": "H4",
+  "category": "historical_cve",
+  "advisory_id": "ASA-2025-002",
+  "ghsa_id": "GHSA-r3r4-g7hq-pq4f",
+  "title": "ASA-2025-002: Block Part Index vs Merkle Proof Index Mismatch Stalling Consensus",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": "415c0da223bb",
+  "target_files": [
+    "types/part_set.go"
+  ],
+  "patch": "patches/H4_ghsa_r3r4_partset_index_mismatch.diff",
+  "patch_sha256": "647be5f87bc2b23a03f7fd5412e264c1bbf92b5386530dd5a5e4582a8cf2d867",
+  "witness_token": "WITNESS_H4_PARTSET_INDEX_MISMATCH",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec"
+}

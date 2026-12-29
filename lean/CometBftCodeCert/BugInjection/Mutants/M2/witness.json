@@ -1,0 +1,18 @@
+{
+  "bug_id": "M2",
+  "category": "mutant",
+  "advisory_id": "MUTANT-MERKLE-DOMAIN-SEP",
+  "ghsa_id": "MUTANT-M2",
+  "title": "RFC 6962 Merkle Inner/Leaf Prefix Domain Separation Collapse (Second-Preimage Forgery)",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": null,
+  "target_files": [
+    "crypto/merkle/hash.go"
+  ],
+  "patch": "patches/M2_merkle_domain_separation_collapse.diff",
+  "patch_sha256": "4d2b9647a87fb56f1f7262420deac70cc7b22f16bef5a99b20ad93c491bf0eca",
+  "witness_token": "WITNESS_M2_MERKLE_SECOND_PREIMAGE_FORGED",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Mutants.M2.m2_mutated_violates_spec"
+}

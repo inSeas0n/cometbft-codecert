@@ -1,0 +1,1353 @@
+{
+  "schema_version": "1.0.0",
+  "target": "cometbft/cometbft",
+  "target_version": "v0.38.27",
+  "target_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "total_vectors": 168,
+  "vectors": [
+    {
+      "id": "H1-01",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "GHSA-xhmq boundary k=10: S=21, byz(10)@10 vs honest(11)@1000 selects 1000 >= 1000",
+      "params": {"times": [10, 1000], "weights": [10, 11], "total_power": 21, "min_honest_time": 1000, "expected_median": 1000},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-02",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "GHSA-xhmq boundary k=1: S=3, byz(1)@100 vs honest(2)@500 selects 500 >= 500",
+      "params": {"times": [100, 500], "weights": [1, 2], "total_power": 3, "min_honest_time": 500, "expected_median": 500},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-03",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "GHSA-xhmq boundary k=33: S=67, byz(33)@5 vs honest(34)@900 selects 900 >= 900",
+      "params": {"times": [5, 900], "weights": [33, 34], "total_power": 67, "min_honest_time": 900, "expected_median": 900},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-04",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "even totalPower S=20: byz(10)@50 vs honest(10)@800 selects 800 >= 800",
+      "params": {"times": [50, 800], "weights": [10, 10], "total_power": 20, "min_honest_time": 800, "expected_median": 800},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-05",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "unsorted 3-entry input: honest median 600 >= 500",
+      "params": {"times": [900, 100, 600], "weights": [6, 5, 10], "total_power": 21, "min_honest_time": 500, "expected_median": 600},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-06",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "two Byzantine prefixes totaling 10 <= 21/2 skipped to honest 1200 >= 1200",
+      "params": {"times": [10, 20, 1200], "weights": [4, 6, 11], "total_power": 21, "min_honest_time": 1200, "expected_median": 1200},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-07",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "strictly > 1/2 honest at 700 with weight 12 in S=21 selects 700 >= 700",
+      "params": {"times": [100, 700], "weights": [9, 12], "total_power": 21, "min_honest_time": 700, "expected_median": 700},
+      "lean_bit": 1
+    },
+    {
+      "id": "H1-08",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "majority stale weight 11 > 21/2 at 10 fails bound 1000",
+      "params": {"times": [10, 1000], "weights": [11, 10], "total_power": 21, "min_honest_time": 1000, "expected_median": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-09",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "all entries below bound 500 fails bound 500",
+      "params": {"times": [100, 400], "weights": [10, 11], "total_power": 21, "min_honest_time": 500, "expected_median": 400},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-10",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "middle timestamp 450 selected fails bound 600",
+      "params": {"times": [100, 450, 900], "weights": [5, 7, 9], "total_power": 21, "min_honest_time": 600, "expected_median": 450},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-11",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "S=3 majority weight 2 at 100 fails bound 500",
+      "params": {"times": [100, 500], "weights": [2, 1], "total_power": 3, "min_honest_time": 500, "expected_median": 100},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-12",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "S=20 weight 11 > 10 at 50 fails bound 800",
+      "params": {"times": [50, 800], "weights": [11, 9], "total_power": 20, "min_honest_time": 800, "expected_median": 50},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-13",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "single entry time 250 fails bound 251",
+      "params": {"times": [250], "weights": [10], "total_power": 10, "min_honest_time": 251, "expected_median": 250},
+      "lean_bit": 0
+    },
+    {
+      "id": "H1-14",
+      "cve": "H1",
+      "suite": "bft_weighted_median",
+      "description": "unsorted 3-entry median 300 fails bound 301",
+      "params": {"times": [900, 300, 50], "weights": [4, 7, 6], "total_power": 17, "min_honest_time": 301, "expected_median": 300},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-01",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 4-val valid 3/4 bound commit admitted",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "absent"], "sig_addr_idx": [0, 1, 2, 0], "sig_valid": [1, 1, 1, 0]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-02",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 4-val valid 4/4 bound commit admitted",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "commit"], "sig_addr_idx": [0, 1, 2, 3], "sig_valid": [1, 1, 1, 1]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-03",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 4-val valid 3 commit + 1 bound nil vote admitted",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "nil"], "sig_addr_idx": [0, 1, 2, 3], "sig_valid": [1, 1, 1, 1]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-04",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "single 1-val valid bound commit admitted",
+      "params": {"use_batch_key": false, "val_powers": [10], "sig_flags": ["commit"], "sig_addr_idx": [0], "sig_valid": [1]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-05",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "single-mode 4-val (secp256k1) valid 3/4 bound commit admitted",
+      "params": {"use_batch_key": false, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "absent"], "sig_addr_idx": [0, 1, 2, 0], "sig_valid": [1, 1, 1, 0]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-06",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 3-val 3/3 bound commit admitted",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10], "sig_flags": ["commit", "commit", "commit"], "sig_addr_idx": [0, 1, 2], "sig_valid": [1, 1, 1]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-07",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "single-mode 3-val 3/3 bound commit admitted",
+      "params": {"use_batch_key": false, "val_powers": [10, 10, 10], "sig_flags": ["commit", "commit", "commit"], "sig_addr_idx": [0, 1, 2], "sig_valid": [1, 1, 1]},
+      "lean_bit": 1
+    },
+    {
+      "id": "H2-08",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "GHSA-c32p batch 4-val spoofed slot-0 ValidatorAddress rejected",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "absent"], "sig_addr_idx": [3, 1, 2, 0], "sig_valid": [1, 1, 1, 0]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-09",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "GHSA-c32p single 1-val spoofed ValidatorAddress rejected",
+      "params": {"use_batch_key": false, "val_powers": [10], "sig_flags": ["commit"], "sig_addr_idx": [9], "sig_valid": [1]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-10",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "GHSA-c32p single-mode 4-val spoofed slot-2 ValidatorAddress rejected",
+      "params": {"use_batch_key": false, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "absent"], "sig_addr_idx": [0, 1, 0, 0], "sig_valid": [1, 1, 1, 0]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-11",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "GHSA-c32p batch 4-val spoofed nil-vote ValidatorAddress rejected",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "nil"], "sig_addr_idx": [0, 1, 2, 0], "sig_valid": [1, 1, 1, 1]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-12",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 4-val insufficient 2/4 voting power rejected",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "absent", "absent"], "sig_addr_idx": [0, 1, 0, 0], "sig_valid": [1, 1, 0, 0]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-13",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "batch 4-val invalid signature on slot 1 rejected",
+      "params": {"use_batch_key": true, "val_powers": [10, 10, 10, 10], "sig_flags": ["commit", "commit", "commit", "commit"], "sig_addr_idx": [0, 1, 2, 3], "sig_valid": [1, 0, 1, 1]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H2-14",
+      "cve": "H2",
+      "suite": "commit_addr_binding",
+      "description": "single 1-val absent vote insufficient voting power rejected",
+      "params": {"use_batch_key": false, "val_powers": [10], "sig_flags": ["absent"], "sig_addr_idx": [0], "sig_valid": [0]},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-01",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "nil BitArray ValidateBasic admitted",
+      "params": {"op": "validate", "is_nil": true, "bits": 0, "elems_len": 0, "set_idx": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-02",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "0-bit 0-elem BitArray ValidateBasic admitted",
+      "params": {"op": "validate", "is_nil": false, "bits": 0, "elems_len": 0, "set_idx": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-03",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "1-bit 1-elem BitArray ValidateBasic admitted",
+      "params": {"op": "validate", "is_nil": false, "bits": 1, "elems_len": 1, "set_idx": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-04",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "64-bit 1-elem boundary BitArray ValidateBasic admitted",
+      "params": {"op": "validate", "is_nil": false, "bits": 64, "elems_len": 1, "set_idx": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-05",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "65-bit 2-elem boundary BitArray ValidateBasic admitted",
+      "params": {"op": "validate", "is_nil": false, "bits": 65, "elems_len": 2, "set_idx": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-06",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "128-bit 2-elem BitArray SetIndex(64) admitted",
+      "params": {"op": "set_index", "is_nil": false, "bits": 128, "elems_len": 2, "set_idx": 64},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-07",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "128-bit 2-elem BitArray SetIndex(127) admitted",
+      "params": {"op": "set_index", "is_nil": false, "bits": 128, "elems_len": 2, "set_idx": 127},
+      "lean_bit": 1
+    },
+    {
+      "id": "H3-08",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 128-bit 1-elem malformed BitArray ValidateBasic rejected",
+      "params": {"op": "validate", "is_nil": false, "bits": 128, "elems_len": 1, "set_idx": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-09",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 65-bit 1-elem short BitArray ValidateBasic rejected",
+      "params": {"op": "validate", "is_nil": false, "bits": 65, "elems_len": 1, "set_idx": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-10",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 64-bit 2-elem over-allocated BitArray ValidateBasic rejected",
+      "params": {"op": "validate", "is_nil": false, "bits": 64, "elems_len": 2, "set_idx": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-11",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 1-bit 0-elem empty-elems BitArray ValidateBasic rejected",
+      "params": {"op": "validate", "is_nil": false, "bits": 1, "elems_len": 0, "set_idx": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-12",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 128-bit 1-elem SetIndex(64) safely returns false",
+      "params": {"op": "set_index", "is_nil": false, "bits": 128, "elems_len": 1, "set_idx": 64},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-13",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "GHSA-hrhf 128-bit 0-elem SetIndex(0) safely returns false",
+      "params": {"op": "set_index", "is_nil": false, "bits": 128, "elems_len": 0, "set_idx": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "H3-14",
+      "cve": "H3",
+      "suite": "bitarray_bounds",
+      "description": "128-bit 2-elem SetIndex(128) out-of-bits returns false",
+      "params": {"op": "set_index", "is_nil": false, "bits": 128, "elems_len": 2, "set_idx": 128},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-01",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid inner part 0 of 2 (65536B) admitted",
+      "params": {"part_index": 0, "bytes_len": 65536, "proof_total": 2, "proof_index": 0, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-02",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid final part 1 of 2 (1024B) admitted",
+      "params": {"part_index": 1, "bytes_len": 1024, "proof_total": 2, "proof_index": 1, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-03",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid single-part block 0 of 1 (512B) admitted",
+      "params": {"part_index": 0, "bytes_len": 512, "proof_total": 1, "proof_index": 0, "ps_total": 1, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-04",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid exact 65536B final part 1 of 2 admitted",
+      "params": {"part_index": 1, "bytes_len": 65536, "proof_total": 2, "proof_index": 1, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-05",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid inner part 0 of 3 (65536B) admitted",
+      "params": {"part_index": 0, "bytes_len": 65536, "proof_total": 3, "proof_index": 0, "ps_total": 3, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-06",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid inner part 1 of 3 (65536B) admitted",
+      "params": {"part_index": 1, "bytes_len": 65536, "proof_total": 3, "proof_index": 1, "ps_total": 3, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-07",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "valid final part 2 of 3 (100B) admitted",
+      "params": {"part_index": 2, "bytes_len": 100, "proof_total": 3, "proof_index": 2, "ps_total": 3, "tamper_bytes": false},
+      "lean_bit": 1
+    },
+    {
+      "id": "H4-08",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "GHSA-r3r4 Part.Index=1 with Proof.Index=0 mismatch rejected",
+      "params": {"part_index": 1, "bytes_len": 65536, "proof_total": 2, "proof_index": 0, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-09",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "GHSA-r3r4 Part.Index=0 with Proof.Index=1 mismatch rejected",
+      "params": {"part_index": 0, "bytes_len": 65536, "proof_total": 2, "proof_index": 1, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-10",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "oversized part bytes 65537 > 65536 rejected",
+      "params": {"part_index": 0, "bytes_len": 65537, "proof_total": 1, "proof_index": 0, "ps_total": 1, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-11",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "short inner part 0 of 2 (1024B != 65536B) rejected",
+      "params": {"part_index": 0, "bytes_len": 1024, "proof_total": 2, "proof_index": 0, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-12",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "part index == psTotal out-of-bounds rejected",
+      "params": {"part_index": 2, "bytes_len": 1024, "proof_total": 3, "proof_index": 2, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-13",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "proof total mismatch (proofTotal=3 != psTotal=2) rejected",
+      "params": {"part_index": 1, "bytes_len": 1024, "proof_total": 3, "proof_index": 1, "ps_total": 2, "tamper_bytes": false},
+      "lean_bit": 0
+    },
+    {
+      "id": "H4-14",
+      "cve": "H4",
+      "suite": "partset_index_bounds",
+      "description": "forged bytes failing Merkle root verification rejected",
+      "params": {"part_index": 1, "bytes_len": 1024, "proof_total": 2, "proof_index": 1, "ps_total": 2, "tamper_bytes": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-01",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 1: nil Abci update admitted",
+      "params": {"upd_abci_nil": true, "cur_enable_height": 5, "upd_enable_height": 0, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-02",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 3: disabled 0 -> 0 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 0, "upd_enable_height": 0, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-03",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 4: unchanged enabled 5 -> 5 at h=10 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 5, "upd_enable_height": 5, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-04",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 6: cancel future proposal 20 -> 0 at h=10 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 20, "upd_enable_height": 0, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-05",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 8: enable from 0 -> 15 at h=10 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 0, "upd_enable_height": 15, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-06",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 10: postpone future proposal 15 -> 25 at h=10 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 15, "upd_enable_height": 25, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-07",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 10: advance future proposal 25 -> 11 at h=10 admitted",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 25, "upd_enable_height": 11, "chain_height": 10},
+      "lean_bit": 1
+    },
+    {
+      "id": "H5-08",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "GHSA-qr8r rule 9: modify already-enabled 5 -> 20 at h=10 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 5, "upd_enable_height": 20, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-09",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "GHSA-qr8r rule 9 boundary: modify at exact enable height 10 -> 20 at h=10 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 10, "upd_enable_height": 20, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-10",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "GHSA-qr8r rule 2: negative update -1 when cur=-1 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": -1, "upd_enable_height": -1, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-11",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 2: negative update -5 when cur=0 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 0, "upd_enable_height": -5, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-12",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 5: disable once enabled 5 -> 0 at h=10 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 5, "upd_enable_height": 0, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-13",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 7: update to current height 0 -> 10 at h=10 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 0, "upd_enable_height": 10, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "H5-14",
+      "cve": "H5",
+      "suite": "vote_ext_height_update",
+      "description": "rule 7: update to past height 0 -> 5 at h=10 rejected",
+      "params": {"upd_abci_nil": false, "cur_enable_height": 0, "upd_enable_height": 5, "chain_height": 10},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-01",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet 30/40 (> 2/3) reaches HasTwoThirdsMajority",
+      "params": {"sub_kind": "quorum", "total_power": 40, "block_power": 30, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-02",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet 27/40 (exact 40*2/3+1=27) reaches HasTwoThirdsMajority",
+      "params": {"sub_kind": "quorum", "total_power": 40, "block_power": 27, "powers": [27, 13], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-03",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet 3/4 reaches HasTwoThirdsMajority",
+      "params": {"sub_kind": "quorum", "total_power": 4, "block_power": 3, "powers": [1, 1, 1, 1], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-04",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet 26/40 (<= 40*2/3) lacks HasTwoThirdsMajority",
+      "params": {"sub_kind": "quorum", "total_power": 40, "block_power": 26, "powers": [26, 14], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-05",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet 2/4 lacks HasTwoThirdsMajority",
+      "params": {"sub_kind": "quorum", "total_power": 4, "block_power": 2, "powers": [1, 1, 1, 1], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-06",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "TotalVotingPowerSafe accepts exact MaxTotalVotingPower",
+      "params": {"sub_kind": "max_power", "total_power": 0, "block_power": 0, "powers": [1152921504606846975], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-07",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "TotalVotingPowerSafe accepts split sum <= MaxTotalVotingPower",
+      "params": {"sub_kind": "max_power", "total_power": 0, "block_power": 0, "powers": [1000000000000000000, 152921504606846975], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-08",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "TotalVotingPowerSafe rejects MaxTotalVotingPower + 1",
+      "params": {"sub_kind": "max_power", "total_power": 0, "block_power": 0, "powers": [1152921504606846975, 1], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-09",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote admits valid signed vote at matching H/R/T",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-10",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote admits valid vote from validator index 3",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 3, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "Q1-11",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote rejects nil vote",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": true, "val_index": 0, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-12",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote rejects wrong height (11 != 10)",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 0, "addr_matches": true, "height": 11, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-13",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote rejects out-of-range validator index 4",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 4, "addr_matches": true, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "Q1-14",
+      "cve": "Q1",
+      "suite": "bft_quorum_voteset",
+      "description": "VoteSet.AddVote rejects mismatched validator address",
+      "params": {"sub_kind": "add_vote", "total_power": 40, "block_power": 0, "powers": [10, 10, 10, 10], "is_nil": false, "val_index": 0, "addr_matches": false, "height": 10, "round": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-01",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header within trustingPeriod admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-02",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header 1s before expiry admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1599, "max_clock_drift": 100, "untrusted_time": 1550, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-03",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header with exact 21/30 > 2/3 commit admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1100, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-04",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header within clock drift admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1299, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-05",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header at height 100->101 admitted",
+      "params": {"trusted_height": 100, "untrusted_height": 101, "trusted_time": 5000, "trusting_period": 3600, "now": 6000, "max_clock_drift": 60, "untrusted_time": 5900, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 40, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-06",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header with 1s trusting period at t+0 admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 1, "now": 1000, "max_clock_drift": 100, "untrusted_time": 1001, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-07",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "fresh adjacent header 1s after trustedTime admitted",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1005, "max_clock_drift": 100, "untrusted_time": 1001, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "M1-08",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "MUTANT-M1 expired trusted header now > t+period rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 2000, "max_clock_drift": 100, "untrusted_time": 1900, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-09",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "MUTANT-M1 exact boundary expired now == t+period rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1600, "max_clock_drift": 100, "untrusted_time": 1550, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-10",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "adjacent header non-monotonic time untrusted <= trusted rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1000, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-11",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "adjacent header exceeding clock drift untrusted == now+drift rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1300, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-12",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "adjacent header nextValidatorsHash mismatch rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1100, "val_hash_matches": true, "next_val_hash_matches": false, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-13",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "adjacent header supplied valHash mismatch rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1100, "val_hash_matches": false, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 0
+    },
+    {
+      "id": "M1-14",
+      "cve": "M1",
+      "suite": "light_header_expiry",
+      "description": "adjacent header insufficient 20/30 <= 2/3 commit rejected",
+      "params": {"trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1200, "max_clock_drift": 100, "untrusted_time": 1100, "val_hash_matches": true, "next_val_hash_matches": true, "untrusted_total": 30, "untrusted_commit": 20},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-01",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 1/3 lower boundary admitted",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-02",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 2/3 admitted",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 2, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 21, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-03",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 1/1 upper boundary admitted",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 1, "trusted_total": 30, "trusted_overlap": 30, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-04",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 1/4 < 1/3 rejected",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 4, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-05",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 4/3 > 1 rejected",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 4, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-06",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "ValidateTrustLevel 1/0 zero denominator rejected",
+      "params": {"sub_kind": "trust_level", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 0, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-07",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent skip 10->15 with 11/30 (>1/3) overlap & 21/30 commit admitted",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-08",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent skip 10->20 with 20/30 (>1/3) overlap & 30/30 commit admitted",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 20, "trusted_time": 1000, "trusting_period": 600, "now": 1400, "max_clock_drift": 100, "untrusted_time": 1300, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 20, "untrusted_total": 30, "untrusted_commit": 30},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-09",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent skip with 2/3 trustLevel and 21/30 overlap admitted",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 2, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 21, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-10",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent skip 10->12 with exact 11/30 overlap admitted",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 12, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 11, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 1
+    },
+    {
+      "id": "L1-11",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent insufficient 10/30 (== 1/3) overlap rejected",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 10, "untrusted_total": 30, "untrusted_commit": 21},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-12",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent expired trusted header rejected",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 2000, "max_clock_drift": 100, "untrusted_time": 1900, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 15, "untrusted_total": 30, "untrusted_commit": 25},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-13",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent adjacent height 10->11 rejected",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 11, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 15, "untrusted_total": 30, "untrusted_commit": 25},
+      "lean_bit": 0
+    },
+    {
+      "id": "L1-14",
+      "cve": "L1",
+      "suite": "light_skipping_trust",
+      "description": "VerifyNonAdjacent insufficient untrusted commit 20/30 rejected",
+      "params": {"sub_kind": "non_adjacent", "trusted_height": 10, "untrusted_height": 15, "trusted_time": 1000, "trusting_period": 600, "now": 1500, "max_clock_drift": 100, "untrusted_time": 1450, "trust_num": 1, "trust_den": 3, "trusted_total": 30, "trusted_overlap": 15, "untrusted_total": 30, "untrusted_commit": 20},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-01",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 1-leaf Merkle inclusion proof idx=0 admitted",
+      "params": {"sub_kind": "genuine", "total": 1, "index": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-02",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 2-leaf Merkle inclusion proof idx=0 admitted",
+      "params": {"sub_kind": "genuine", "total": 2, "index": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-03",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 2-leaf Merkle inclusion proof idx=1 admitted",
+      "params": {"sub_kind": "genuine", "total": 2, "index": 1},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-04",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 3-leaf non-pow2 Merkle inclusion proof idx=2 admitted",
+      "params": {"sub_kind": "genuine", "total": 3, "index": 2},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-05",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 5-leaf non-pow2 Merkle inclusion proof idx=3 admitted",
+      "params": {"sub_kind": "genuine", "total": 5, "index": 3},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-06",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 7-leaf non-pow2 Merkle inclusion proof idx=6 admitted",
+      "params": {"sub_kind": "genuine", "total": 7, "index": 6},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-07",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "genuine 8-leaf Merkle inclusion proof idx=5 admitted",
+      "params": {"sub_kind": "genuine", "total": 8, "index": 5},
+      "lean_bit": 1
+    },
+    {
+      "id": "M2-08",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "MUTANT-M2 forged 1-leaf proof with L||R against 2-leaf root rejected (0x00!=0x01)",
+      "params": {"sub_kind": "second_preimage", "total": 2, "index": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-09",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "MUTANT-M2 forged 1-leaf proof with L||R against 4-leaf root rejected",
+      "params": {"sub_kind": "second_preimage", "total": 4, "index": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-10",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "MUTANT-M2 forged 1-leaf proof with L||R against 3-leaf root rejected",
+      "params": {"sub_kind": "second_preimage", "total": 3, "index": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-11",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "MUTANT-M2 forged 1-leaf proof with L||R against 5-leaf root rejected",
+      "params": {"sub_kind": "second_preimage", "total": 5, "index": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-12",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "tampered leaf payload rejected against genuine 2-leaf proof",
+      "params": {"sub_kind": "tamper_leaf", "total": 2, "index": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-13",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "tampered aunt hash rejected against genuine 4-leaf proof",
+      "params": {"sub_kind": "tamper_aunt", "total": 4, "index": 1},
+      "lean_bit": 0
+    },
+    {
+      "id": "M2-14",
+      "cve": "M2",
+      "suite": "merkle_domain_sep",
+      "description": "swapped root hash rejected against genuine 3-leaf proof",
+      "params": {"sub_kind": "tamper_root", "total": 3, "index": 1},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-01",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic valid 1-leaf proof 0 aunts admitted",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 1, "index": 0, "leaf_hash_len": 32, "aunt_lens": []},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-02",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic valid 4-leaf proof 2 aunts admitted",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 4, "index": 1, "leaf_hash_len": 32, "aunt_lens": [32, 32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-03",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic valid exact MaxAunts=100 admitted",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 100, "index": 0, "leaf_hash_len": 32, "aunt_lens": [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-04",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify valid 4-leaf idx=3 2-aunt proof admitted",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 4, "index": 3, "leaf_hash_len": 32, "aunt_lens": [32, 32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-05",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify valid 6-leaf idx=4 2-aunt proof admitted",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 6, "index": 4, "leaf_hash_len": 32, "aunt_lens": [32, 32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-06",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify valid 5-leaf idx=4 1-aunt proof admitted",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 5, "index": 4, "leaf_hash_len": 32, "aunt_lens": [32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-07",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify valid 5-leaf idx=0 3-aunt proof admitted",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 5, "index": 0, "leaf_hash_len": 32, "aunt_lens": [32, 32, 32]},
+      "lean_bit": 1
+    },
+    {
+      "id": "K1-08",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic negative Total rejected",
+      "params": {"sub_kind": "validate", "total_neg": true, "index_neg": false, "total": 1, "index": 0, "leaf_hash_len": 32, "aunt_lens": []},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-09",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic negative Index rejected",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": true, "total": 1, "index": 1, "leaf_hash_len": 32, "aunt_lens": []},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-10",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic wrong LeafHash length 31 != 32 rejected",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 1, "index": 0, "leaf_hash_len": 31, "aunt_lens": []},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-11",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic excess aunts 101 > MaxAunts=100 rejected",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 100, "index": 0, "leaf_hash_len": 32, "aunt_lens": [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-12",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "ValidateBasic short aunt hash length 16 != 32 rejected",
+      "params": {"sub_kind": "validate", "total_neg": false, "index_neg": false, "total": 2, "index": 0, "leaf_hash_len": 32, "aunt_lens": [16]},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-13",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify Total=0 rejected",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 0, "index": 0, "leaf_hash_len": 32, "aunt_lens": []},
+      "lean_bit": 0
+    },
+    {
+      "id": "K1-14",
+      "cve": "K1",
+      "suite": "merkle_proof_bounds",
+      "description": "Verify Index=total out-of-bounds rejected",
+      "params": {"sub_kind": "verify", "total_neg": false, "index_neg": false, "total": 4, "index": 4, "leaf_hash_len": 32, "aunt_lens": [32, 32]},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-01",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation prevote block 1 vs 2 admitted",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-02",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation precommit block 1 vs 2 admitted",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 2, "type_b": 2, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-03",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation round 3 validator 1 admitted",
+      "params": {"val_in_set": true, "height_a": 25, "height_b": 25, "round_a": 3, "round_b": 3, "type_a": 1, "type_b": 1, "addr_a": 1, "addr_b": 1, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-04",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation block 2 vs nil(0) admitted",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 0, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-05",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation validator 2 precommit admitted",
+      "params": {"val_in_set": true, "height_a": 15, "height_b": 15, "round_a": 1, "round_b": 1, "type_a": 2, "type_b": 2, "addr_a": 2, "addr_b": 2, "block_a": 1, "block_b": 3, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-06",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation validator 3 round 0 admitted",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 3, "addr_b": 3, "block_a": 2, "block_b": 3, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-07",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "genuine equivocation height 99 round 2 admitted",
+      "params": {"val_in_set": true, "height_a": 99, "height_b": 99, "round_a": 2, "round_b": 2, "type_a": 2, "type_b": 2, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 3, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 1
+    },
+    {
+      "id": "M3-08",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "MUTANT-M3 identical BlockID (1 == 1) self-duplicate rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 1, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-09",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "different heights (10 vs 11) rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 11, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-10",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "different rounds (0 vs 1) rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 1, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-11",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "different vote types (prevote vs precommit) rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 2, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-12",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "different validator addresses (0 vs 1) rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 1, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-13",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "validator not in ValidatorSet rejected",
+      "params": {"val_in_set": false, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 9, "addr_b": 9, "block_a": 1, "block_b": 2, "ev_val_power": 10, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "M3-14",
+      "cve": "M3",
+      "suite": "evidence_dup_vote",
+      "description": "mismatched ValidatorPower (99 != 10) rejected",
+      "params": {"val_in_set": true, "height_a": 10, "height_b": 10, "round_a": 0, "round_b": 0, "type_a": 1, "type_b": 1, "addr_a": 0, "addr_b": 0, "block_a": 1, "block_b": 2, "ev_val_power": 99, "ev_total_power": 40, "sig_a_valid": true, "sig_b_valid": true},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-01",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "fresh evidence within both block & duration bounds admitted",
+      "params": {"sub_kind": "fresh", "height_now": 150, "time_now": 1500, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-02",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "fresh at exact MaxAgeNumBlocks & MaxAgeDuration boundary admitted",
+      "params": {"sub_kind": "fresh", "height_now": 200, "time_now": 2000, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-03",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "fresh when only block age exceeded (duration <= max) admitted",
+      "params": {"sub_kind": "fresh", "height_now": 250, "time_now": 1500, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-04",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "fresh when only duration exceeded (blocks <= max) admitted",
+      "params": {"sub_kind": "fresh", "height_now": 150, "time_now": 2500, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-05",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "fresh at same height and same timestamp admitted",
+      "params": {"sub_kind": "fresh", "height_now": 100, "time_now": 1000, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 10, "max_age_dur": 60, "block_a": 0, "block_b": 0},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-06",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "expired when BOTH blocks > max AND duration > max rejected",
+      "params": {"sub_kind": "fresh", "height_now": 201, "time_now": 2001, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-07",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "expired far past both limits rejected",
+      "params": {"sub_kind": "fresh", "height_now": 1000, "time_now": 9000, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-08",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "expired with zero-block zero-dur params at +1,+1 rejected",
+      "params": {"sub_kind": "fresh", "height_now": 101, "time_now": 1001, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 0, "max_age_dur": 0, "block_a": 0, "block_b": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-09",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "expired +1 block and +500s past max rejected",
+      "params": {"sub_kind": "fresh", "height_now": 201, "time_now": 2500, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-10",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "expired +50 blocks and +1s past max rejected",
+      "params": {"sub_kind": "fresh", "height_now": 250, "time_now": 2001, "height_ev": 100, "time_ev": 1000, "max_age_blocks": 100, "max_age_dur": 1000, "block_a": 0, "block_b": 0},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-11",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "ValidateBasic canonical sorted BlockID A < B admitted",
+      "params": {"sub_kind": "order", "height_now": 0, "time_now": 0, "height_ev": 0, "time_ev": 0, "max_age_blocks": 0, "max_age_dur": 0, "block_a": 1, "block_b": 2},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-12",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "ValidateBasic canonical sorted nil(0) < BlockID(1) admitted",
+      "params": {"sub_kind": "order", "height_now": 0, "time_now": 0, "height_ev": 0, "time_ev": 0, "max_age_blocks": 0, "max_age_dur": 0, "block_a": 0, "block_b": 1},
+      "lean_bit": 1
+    },
+    {
+      "id": "E1-13",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "ValidateBasic reversed order BlockID B > A rejected",
+      "params": {"sub_kind": "order", "height_now": 0, "time_now": 0, "height_ev": 0, "time_ev": 0, "max_age_blocks": 0, "max_age_dur": 0, "block_a": 2, "block_b": 1},
+      "lean_bit": 0
+    },
+    {
+      "id": "E1-14",
+      "cve": "E1",
+      "suite": "evidence_expiry_window",
+      "description": "ValidateBasic equal BlockID A == A rejected",
+      "params": {"sub_kind": "order", "height_now": 0, "time_now": 0, "height_ev": 0, "time_ev": 0, "max_age_blocks": 0, "max_age_dur": 0, "block_a": 1, "block_b": 1},
+      "lean_bit": 0
+    }
+  ]
+}

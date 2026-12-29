@@ -1,0 +1,18 @@
+{
+  "bug_id": "H2",
+  "category": "historical_cve",
+  "advisory_id": "CSA-2026-001",
+  "ghsa_id": "GHSA-c32p-wcqj-j677",
+  "title": "CSA-2026-001 (Tachyon): Commit Signature Index-to-ValidatorAddress Binding Bypass",
+  "upstream_repo": "https://github.com/cometbft/cometbft",
+  "upstream_tag": "v0.38.27",
+  "upstream_commit": "5c01e19cd89342a8f9687000be177786f1014b2a",
+  "upstream_fix_commit": "c56d64ec53bd",
+  "target_files": [
+    "types/validation.go"
+  ],
+  "patch": "patches/H2_ghsa_c32p_tachyon_commit_addr_binding.diff",
+  "patch_sha256": "a127434887d17a559e375a21329393ac183b5d6d52681c611f2038c0bc5f2def",
+  "witness_token": "WITNESS_H2_TACHYON_COMMIT_ADDR_SPOOF",
+  "lean_disproof_theorem": "CometBftCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec"
+}

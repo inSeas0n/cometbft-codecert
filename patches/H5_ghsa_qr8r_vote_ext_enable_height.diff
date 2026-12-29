@@ -1,0 +1,26 @@
+--- a/types/params.go
++++ b/types/params.go
+@@ -225,10 +225,6 @@
+ 	if updated == nil || updated.Abci == nil {
+ 		return nil
+ 	}
+-	// 2
+-	if updated.Abci.VoteExtensionsEnableHeight < 0 {
+-		return errors.New("VoteExtensionsEnableHeight must be positive")
+-	}
+ 	// 3
+ 	if params.ABCI.VoteExtensionsEnableHeight <= 0 && updated.Abci.VoteExtensionsEnableHeight == 0 {
+ 		return nil
+@@ -258,12 +254,6 @@
+ 	if params.ABCI.VoteExtensionsEnableHeight <= 0 {
+ 		return nil
+ 	}
+-	// 9 (implicit: params.ABCI.VoteExtensionsEnableHeight > 0 && updated.Abci.VoteExtensionsEnableHeight > h)
+-	if params.ABCI.VoteExtensionsEnableHeight <= h {
+-		return fmt.Errorf("vote extensions cannot be modified once enabled"+
+-			"enable height: %d, current height %d",
+-			params.ABCI.VoteExtensionsEnableHeight, h)
+-	}
+ 	// 10 (implicit: params.ABCI.VoteExtensionsEnableHeight > h && updated.Abci.VoteExtensionsEnableHeight > h)
+ 	return nil
+ }
