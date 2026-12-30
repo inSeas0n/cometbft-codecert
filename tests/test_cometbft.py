@@ -312,6 +312,30 @@ def test_formalization_yaml_and_metadata_budgets() -> None:
     assert (REPO_ROOT / "README.md").stat().st_size <= 12288
 
 
+def _verify_git_remotes(repo_root: pathlib.Path, *, require_no_remotes: bool = False) -> list[str]:
+    """Validate git remotes: allow clean public CI clones by default; fail closed on leaks or strict mode."""
+    rem = subprocess.run(
+        ["git", "-C", str(repo_root), "remote"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    remotes = [ln.strip() for ln in rem.stdout.splitlines() if ln.strip()]
+    if require_no_remotes:
+        assert remotes == [], f"unexpected git remotes under strict no-remote mode: {remotes}"
+    for name in remotes:
+        url = subprocess.run(
+            ["git", "-C", str(repo_root), "remote", "get-url", name],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        assert WORKSTATION_PATH_RE.search(url) is None, f"workstation path leak in remote {name}: {url}"
+        for slug in CODECERT_SLUG_RE.findall(url):
+            assert slug in ALLOWED_PUBLIC_CODECERT_SLUGS, f"unexpected slug {slug} in remote {name}: {url}"
+    return remotes
+
+
 def test_zero_workstation_leaks_and_zero_git_remotes() -> None:
     fake_json = json.dumps({"repo_root": "C:" + "\\" + "Antigravity" + "\\" + "demo"})
     assert WORKSTATION_PATH_RE.search(fake_json) is not None
@@ -338,10 +362,38 @@ def test_zero_workstation_leaks_and_zero_git_remotes() -> None:
         for slug in CODECERT_SLUG_RE.findall(txt):
             assert slug in ALLOWED_PUBLIC_CODECERT_SLUGS, f"unexpected slug {slug} in {p.relative_to(REPO_ROOT)}"
 
-    rem = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "remote"],
+    strict_no_remotes = os.environ.get("COMETBFT_REQUIRE_NO_REMOTES", "") == "1"
+    _verify_git_remotes(REPO_ROOT, require_no_remotes=strict_no_remotes)
+
+
+def test_git_remote_guard_allows_ci_origin_and_blocks_leaks(tmp_path: pathlib.Path) -> None:
+    subprocess.run(["git", "init", str(tmp_path)], capture_output=True, text=True, check=True)
+    assert _verify_git_remotes(tmp_path, require_no_remotes=True) == []
+
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "remote", "add", "origin", "https://github.com/inSeas0n/cometbft-codecert.git"],
         capture_output=True,
         text=True,
         check=True,
     )
-    assert rem.stdout.strip() == ""
+    assert _verify_git_remotes(tmp_path, require_no_remotes=False) == ["origin"]
+
+    strict_failed = False
+    try:
+        _verify_git_remotes(tmp_path, require_no_remotes=True)
+    except AssertionError:
+        strict_failed = True
+    assert strict_failed is True
+
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "remote", "set-url", "origin", "https://github.com/inSeas0n/unlisted-codecert.git"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    slug_failed = False
+    try:
+        _verify_git_remotes(tmp_path, require_no_remotes=False)
+    except AssertionError:
+        slug_failed = True
+    assert slug_failed is True

@@ -6,7 +6,7 @@ Repo: `cometbft-codecert` (`v1.0.0`, Pure-Init Lean `4.37.0` + Pure-Go `CGO_ENAB
 
 - **Read-Only Upstream:** Never edit `third_party/cometbft/`. Apply `patches/{H1..H5,M1..M3}*.diff` strictly inside disposable `TemporaryDirectory()` sandboxes.
 - **Zero-Choice Lean:** Build under `lean/` (`-DwarningAsError=true -Dwarn.sorry=true`); keep `0` Mathlib/`sorryAx`/`native_decide`/`grind`/`Classical.choice`/`Quot.sound`/`partial` across all `78` public project theorems (`44 [] + 34 [propext]`, `45` Palomar pins). Never edit `lean/Vendor/ConstellationCoreSingle.lean` (`v4.0.0`).
-- **Dual-TCB & Safe Host:** Keep Tier-1 (`SecuritySpec.lean`) `<= 5.0%` of project-owned LOC (`40 / 5,743 = 0.6965%`, excluding `Vendor/`). Keep `0` Go `"unsafe"`, `"C"`, or `//go:linkname` and `0` Python `eval`/`exec`/`ctypes`.
+- **Dual-TCB & Safe Host:** Keep Tier-1 (`SecuritySpec.lean`) `<= 5.0%` of project-owned LOC (`40 / 5,788 = 0.6911%`, excluding `Vendor/`). Keep `0` Go `"unsafe"`, `"C"`, or `//go:linkname` and `0` Python `eval`/`exec`/`ctypes`.
 - **Embargo Wall:** If `scripts/audit_live_cometbft.py` latches `auto_embargo_latched: true`, `scripts/emit_exports.py` emits `0` HF rows and exits `rc = 2`; keep `0` remotes and follow `SECURITY.md` (`security@interchain.io`).
 
 ## Verification Commands (Run from Repository Root)

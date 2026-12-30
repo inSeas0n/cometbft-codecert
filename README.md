@@ -31,17 +31,17 @@ Offline defensive audit of pinned `v0.38.27` reports **`CLEAR_PUBLIC_PATCHED_UPS
 
 ## Anti-Goodhart Dual-TCB & Proof Footprint
 
-The `<= 5.0%` Tier-1 human-audit budget is strictly enforced over the **4-strata project-owned denominator (`5,743` LOC)**, excluding vendored `ConstellationCoreSingle.lean` (`v4.0.0`, `30,100` stripped / `36,896` raw LOC):
+The `<= 5.0%` Tier-1 human-audit budget is strictly enforced over the **4-strata project-owned denominator (`5,788` LOC)**, excluding vendored `ConstellationCoreSingle.lean` (`v4.0.0`, `30,100` stripped / `36,896` raw LOC):
 
 | Stratum | Scope | Stripped LOC | Owned % | Repo % |
 | :--- | :--- | :---: | :---: | :---: |
-| **1. Tier-1 Security Spec** | `Spec/SecuritySpec.lean` (human-audited) | `40` | **`0.6965%`** | `0.1116%` |
-| **2. Tier-2 Models** | `Spec/{BftQuorum,LightClient,Merkle,Evidence,PartSet}Spec.lean` | `356` | `6.1989%` | `0.9932%` |
-| **3. Disjoint Lean Proofs** | `Proofs/`, `BugInjection/`, `Challenge`, `VerifyAxioms`, `EmitGoldenVectors`, `CometBftCodeCert` | `1,899` | `33.0663%` | `5.2981%` |
-| **4. Safe Host Harness** | Pure-Go `harness/` (`1,205` LOC, `0 unsafe`) + Python (`2,243` LOC) | `3,448` | `60.0383%` | `9.6197%` |
-| **Project-Owned Total** | **4-Strata Tier-1 Denominator (Vendor Excluded)** | **`5,743`** | **`100.00%`** | `16.0227%` |
-| **5. Vendored Canon** | `Vendor/ConstellationCoreSingle.lean` (`v4.0.0`, verbatim) | `30,100` | *(excluded)* | `83.9773%` |
-| **Full-Repo Total** | **5-Strata Sum (`rc` bridge: `34,606 + 32 + 1,205 = 35,843`)** | **`35,843`** | — | **`100.00%`** |
+| **1. Tier-1 Security Spec** | `Spec/SecuritySpec.lean` (human-audited) | `40` | **`0.6911%`** | `0.1115%` |
+| **2. Tier-2 Models** | `Spec/{BftQuorum,LightClient,Merkle,Evidence,PartSet}Spec.lean` | `356` | `6.1507%` | `0.9920%` |
+| **3. Disjoint Lean Proofs** | `Proofs/`, `BugInjection/`, `Challenge`, `VerifyAxioms`, `EmitGoldenVectors`, `CometBftCodeCert` | `1,899` | `32.8093%` | `5.2915%` |
+| **4. Safe Host Harness** | Pure-Go `harness/` (`1,205` LOC, `0 unsafe`) + Python (`2,288` LOC) | `3,493` | `60.3490%` | `9.7331%` |
+| **Project-Owned Total** | **4-Strata Tier-1 Denominator (Vendor Excluded)** | **`5,788`** | **`100.00%`** | `16.1280%` |
+| **5. Vendored Canon** | `Vendor/ConstellationCoreSingle.lean` (`v4.0.0`, verbatim) | `30,100` | *(excluded)* | `83.8720%` |
+| **Full-Repo Total** | **5-Strata Sum (`rc` bridge: `34,650 + 33 + 1,205 = 35,888`)** | **`35,888`** | — | **`100.00%`** |
 
 All **`78/78`** public project-owned theorems (`44` zero-axiom `[]` + `34` `[propext]`, `97` owned total with `19` private helpers, `2,411` repo-wide declarations with vendored `ConstellationCore v4.0.0`) depend on `0 Classical.choice`, `0 Quot.sound`, `0 sorryAx`, and `0 native_decide`. See [TRUSTED_BASE.md](docs/TRUSTED_BASE.md) and [REPORT.md](docs/REPORT.md) for full details.
 

@@ -6,17 +6,17 @@ This document specifies the exact Trusted Computing Base (TCB), Anti-Goodhart Du
 
 ## 1. Anti-Goodhart Dual-TCB Accounting (Frozen Post-Build Ground Truth)
 
-To prevent vendored proof libraries from artificially diluting the human-audited specification ratio, `scripts/trust_audit.py` enforces the `<= 5.0%` Tier-1 specification ceiling strictly over the **4-strata project-owned denominator (`5,743` LOC)**, completely excluding Stratum 5 (`lean/Vendor/ConstellationCoreSingle.lean`). Both partitions are reported verbatim from `artifacts/trust_boundary_report.json`:
+To prevent vendored proof libraries from artificially diluting the human-audited specification ratio, `scripts/trust_audit.py` enforces the `<= 5.0%` Tier-1 specification ceiling strictly over the **4-strata project-owned denominator (`5,788` LOC)**, completely excluding Stratum 5 (`lean/Vendor/ConstellationCoreSingle.lean`). Both partitions are reported verbatim from `artifacts/trust_boundary_report.json`:
 
 | Stratum | Scope | Files | Stripped LOC | Owned % | Full-Repo % |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **1. Tier-1 Security Spec** | `lean/CometBftCodeCert/Spec/SecuritySpec.lean` | `1` | `40` | **`0.6965%`** | `0.1116%` |
-| **2. Tier-2 Models** | `lean/CometBftCodeCert/Spec/{BftQuorum,LightClient,Merkle,Evidence,PartSet}Spec.lean` | `5` | `356` | `6.1989%` | `0.9932%` |
-| **3. Disjoint Lean Proofs** | `Proofs/` (`861`), `BugInjection/` (`473`), `Challenge` (`46`), `VerifyAxioms` (`79`), `EmitGoldenVectors` (`426`), `CometBftCodeCert` (`14`) | `35` | `1,899` | `33.0663%` | `5.2981%` |
-| **4. Safe Host Harness** | Pure-Go `harness/` (`1,205`, `0 unsafe`/`C`) + Python `scripts/` & `tests/` (`2,243`, `0 eval`/`exec`/`ctypes`) | `11` | `3,448` | `60.0383%` | `9.6197%` |
-| **Project-Owned Total** | **4-Strata Anti-Goodhart Denominator (`partition_sum_exact: true`)** | **`52`** | **`5,743`** | **`100.0000%`** | `16.0227%` |
-| **5. Vendored Canon** | `lean/Vendor/ConstellationCoreSingle.lean` (`v4.0.0`, `36,896` raw lines, verbatim) | `1` | `30,100` | *(excluded)* | `83.9773%` |
-| **Full-Repo Total** | **5-Strata Complete Repository Sum** | **`53`** | **`35,843`** | — | **`100.0000%`** |
+| **1. Tier-1 Security Spec** | `lean/CometBftCodeCert/Spec/SecuritySpec.lean` | `1` | `40` | **`0.6911%`** | `0.1115%` |
+| **2. Tier-2 Models** | `lean/CometBftCodeCert/Spec/{BftQuorum,LightClient,Merkle,Evidence,PartSet}Spec.lean` | `5` | `356` | `6.1507%` | `0.9920%` |
+| **3. Disjoint Lean Proofs** | `Proofs/` (`861`), `BugInjection/` (`473`), `Challenge` (`46`), `VerifyAxioms` (`79`), `EmitGoldenVectors` (`426`), `CometBftCodeCert` (`14`) | `35` | `1,899` | `32.8093%` | `5.2915%` |
+| **4. Safe Host Harness** | Pure-Go `harness/` (`1,205`, `0 unsafe`/`C`) + Python `scripts/` & `tests/` (`2,288`, `0 eval`/`exec`/`ctypes`) | `11` | `3,493` | `60.3490%` | `9.7331%` |
+| **Project-Owned Total** | **4-Strata Anti-Goodhart Denominator (`partition_sum_exact: true`)** | **`52`** | **`5,788`** | **`100.0000%`** | `16.1280%` |
+| **5. Vendored Canon** | `lean/Vendor/ConstellationCoreSingle.lean` (`v4.0.0`, `36,896` raw lines, verbatim) | `1` | `30,100` | *(excluded)* | `83.8720%` |
+| **Full-Repo Total** | **5-Strata Complete Repository Sum** | **`53`** | **`35,888`** | — | **`100.0000%`** |
 
 ### Per-Module Tier-1 & Tier-2 Breakdown (`artifacts/trust_boundary_report.json["per_file"]`)
 
@@ -44,9 +44,9 @@ To prevent vendored proof libraries from artificially diluting the human-audited
 `rc trust-audit boundary . --exclude-dir third_party --exclude-dir neg` scans Lean (`42` files) and Python (`9` files), omitting Go (`2` files under `harness/`) and triple-quoted non-blank Python docstring lines:
 
 - `rc trust-audit boundary` `machine_verified_loc` = **`32,395`** (`40 + 356 + 1,899 + 30,100 = 32,395`, **`0` Lean LOC delta**)
-- `rc trust-audit boundary` `safe_host_loc` = **`2,211`** (`2,243` Python LOC − `32` non-blank docstring lines = `2,211`, **`0` Python LOC delta**)
-- `rc trust-audit boundary` `total_loc` = **`34,606`** (`beta_audit = 0.0000%`, `sorry_count = 0`, `critical_lean_hole_count = 0`, `PASS_BOUNDARY_WITHIN_BUDGET`)
-- **Exact Zero-Residual Bridge:** `34,606 (rc) + 32 (Python docstrings) + 1,205 (Pure-Go harness) = 35,843 == full_repo_total_loc` (`0` residual).
+- `rc trust-audit boundary` `safe_host_loc` = **`2,255`** (`2,288` Python LOC − `33` non-blank docstring lines = `2,255`, **`0` Python LOC delta**)
+- `rc trust-audit boundary` `total_loc` = **`34,650`** (`beta_audit = 0.0000%`, `sorry_count = 0`, `critical_lean_hole_count = 0`, `PASS_BOUNDARY_WITHIN_BUDGET`)
+- **Exact Zero-Residual Bridge:** `34,650 (rc) + 33 (Python docstrings) + 1,205 (Pure-Go harness) = 35,888 == full_repo_total_loc` (`0` residual).
 
 ---
 

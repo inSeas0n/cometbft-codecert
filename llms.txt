@@ -8,7 +8,7 @@
 - **Palomar 7/7:** `5/5` kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled), Kernel #7 `QED_LEAF passed` (`0` `ESC-01..14`, `C3/A`), `45` pinned headlines, `8/8` negative controls (`rc = 1`).
 - **Pure-Go Parity (`CGO_ENABLED=0`):** `168/168` exact Lean-vs-Go parity (`12` suites x `14` vectors: `7` accept + `7` reject across `H1–H5`, `Q1`, `M1`, `L1`, `M2`, `K1`, `M3`, `E1`), Pearson `r = 1.0`, `0` inline stubs.
 - **Isolated CVE-Reintro:** `8/8 PASS_BUG_CAUGHT` (`0` silent/compile mirages, `live_repo_unchanged: true`, `0` Go `"unsafe"`/`"C"`/`//go:linkname`).
-- **Dual-TCB:** Owned Tier-1 `SecuritySpec.lean` = `40 / 5,743 LOC` (`0.6965% <= 5.0%`, excluding `30,100` stripped / `36,896` raw LOC vendored canon); full repo `35,843 LOC`; `rc` bridge `34,606 + 32 + 1,205 = 35,843` (`0` residual).
+- **Dual-TCB:** Owned Tier-1 `SecuritySpec.lean` = `40 / 5,788 LOC` (`0.6911% <= 5.0%`, excluding `30,100` stripped / `36,896` raw LOC vendored canon); full repo `35,888 LOC`; `rc` bridge `34,650 + 33 + 1,205 = 35,888` (`0` residual).
 - **Offline Audit:** `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`8/8` guards, `0` live defects, `8` HF rows).
 
 ## Key Surfaces

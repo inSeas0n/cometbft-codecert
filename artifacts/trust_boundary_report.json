@@ -12,26 +12,26 @@
     "tier2_model_loc": 356,
     "disjoint_proof_lean_loc": 1899,
     "verified_lean_loc": 2255,
-    "safe_host_loc": 3448,
+    "safe_host_loc": 3493,
     "safe_host_go_loc": 1205,
-    "safe_host_python_loc": 2243,
-    "project_owned_total_loc": 5743,
-    "tier1_owned_pct": 0.6965,
+    "safe_host_python_loc": 2288,
+    "project_owned_total_loc": 5788,
+    "tier1_owned_pct": 0.6911,
     "partition_sum_exact": true
   },
   "strata_5_full_repo": {
-    "project_owned_total_loc": 5743,
+    "project_owned_total_loc": 5788,
     "stratum_5_vendored_canon_loc": 30100,
     "stratum_5_vendored_canon_raw_lines": 36896,
-    "full_repo_total_loc": 35843,
-    "tier1_full_pct_informational": 0.1116
+    "full_repo_total_loc": 35888,
+    "tier1_full_pct_informational": 0.1115
   },
   "rc_bridge_components": {
     "lean_owned_plus_vendor_loc": 32395,
     "go_safe_host_loc": 1205,
-    "python_total_loc": 2243,
-    "python_docstring_lines": 32,
-    "python_code_excluding_docstrings": 2211
+    "python_total_loc": 2288,
+    "python_docstring_lines": 33,
+    "python_code_excluding_docstrings": 2255
   },
   "theorems": {
     "project_owned_public": 78,
@@ -495,9 +495,9 @@
     "tests/test_cometbft.py": {
       "lang": "python",
       "stratum": "stratum_4_safe_host",
-      "loc": 298,
-      "docstring_lines": 1,
-      "raw_lines": 347,
+      "loc": 343,
+      "docstring_lines": 2,
+      "raw_lines": 399,
       "violations": []
     },
     "tests/test_diffo_golden_parity.py": {

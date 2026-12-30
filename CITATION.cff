@@ -21,7 +21,7 @@ abstract: >-
   [propext], 0 Classical.choice), Palomar 7/7 multi-kernel replay (45 pins), 168/168 live
   Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated TempDir
   CVE-reintroduction catches, vendored ConstellationCore v4.0.0 (Pillar 47
-  UniversalSixPillarBridge), and 0.6965% project-owned Tier-1 Dual-TCB (40 / 5,743 LOC).
+  UniversalSixPillarBridge), and 0.6911% project-owned Tier-1 Dual-TCB (40 / 5,788 LOC).
 keywords:
   - formal-verification
   - lean4
